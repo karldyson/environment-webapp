@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<title>Temperatures</title>
+	<meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#111418" media="(prefers-color-scheme: dark)">
+	<meta name="color-scheme" content="light dark">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-status-bar-style" content="default">
+	<meta name="apple-mobile-web-app-title" content="Temperatures">
+	<link rel="manifest" href="manifest.webmanifest">
+	<link rel="icon" href="icon.svg" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="apple-touch-icon.png">
+	<link rel="stylesheet" href="app.css">
+	<script src="app.js" defer></script>
+</head>
+<body>
+	<div id="banner" class="banner" role="status" hidden></div>
+	<main>
+		<section id="hero" class="hero" aria-live="polite">
+			<div class="hero-top">
+				<h1 id="hero-name">Outside</h1>
+				<span id="updated" class="updated"></span>
+			</div>
+			<div id="hero-temp" class="hero-temp">–</div>
+			<div id="hero-trend" class="hero-trend">Loading…</div>
+			<div id="hero-stats" class="hero-stats"></div>
+			<svg id="hero-chart" class="chart" role="img" aria-label="Outside temperature graph"></svg>
+		</section>
+		<section class="list">
+			<div class="list-head">
+				<h2>Everywhere</h2>
+				<div id="range" class="range" role="group" aria-label="Graph range">
+					<button type="button" data-range="24h">24 h</button>
+					<button type="button" data-range="48h">48 h</button>
+					<button type="button" data-range="7d">7 d</button>
+				</div>
+			</div>
+			<ul id="locations" class="locations"></ul>
+		</section>
+	</main>
+	<footer id="footer" class="footer"></footer>
+</body>
+</html>

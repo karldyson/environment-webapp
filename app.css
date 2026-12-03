@@ -1,0 +1,282 @@
+:root {
+	--bg: #f4f5f7;
+	--card: #ffffff;
+	--text: #15181c;
+	--muted: #69707a;
+	--line: #e3e6ea;
+	--grid: #eceef1;
+	--cold: #1971c2;
+	--rise: #d9480f;
+	--fall: #1971c2;
+	--c-temperature: #e8590c;
+	--c-humidity: #1c7ed6;
+	--c-co2: #7048e8;
+	--ok-bg: #d3f9d8;   --ok-fg: #2b8a3e;
+	--fair-bg: #fff3bf; --fair-fg: #946c00;
+	--warn-bg: #ffe8cc; --warn-fg: #c2410c;
+	--bad-bg: #ffe3e3;  --bad-fg: #c92a2a;
+	--band-fair: rgba(250, 176, 5, 0.12);
+	--band-warn: rgba(253, 126, 20, 0.14);
+	--band-bad: rgba(250, 82, 82, 0.14);
+	color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: #111418;
+		--card: #1b1f24;
+		--text: #e9ecef;
+		--muted: #9aa3ad;
+		--line: #2a3038;
+		--grid: #252a30;
+		--cold: #74c0fc;
+		--rise: #ffa94d;
+		--fall: #74c0fc;
+		--c-temperature: #ff922b;
+		--c-humidity: #4dabf7;
+		--c-co2: #9775fa;
+		--ok-bg: #1f3a26;   --ok-fg: #8ce99a;
+		--fair-bg: #3a3214; --fair-fg: #ffe066;
+		--warn-bg: #3d2a14; --warn-fg: #ffc078;
+		--bad-bg: #42201f;  --bad-fg: #ffa8a8;
+		--band-fair: rgba(255, 224, 102, 0.10);
+		--band-warn: rgba(255, 169, 77, 0.12);
+		--band-bad: rgba(255, 107, 107, 0.14);
+	}
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	font-variant-numeric: tabular-nums;
+	padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+main {
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 12px;
+	display: grid;
+	gap: 12px;
+}
+
+h1, h2 { margin: 0; font-weight: 600; }
+
+button { font: inherit; color: inherit; }
+
+/* ---- banner ---- */
+
+.banner {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	background: var(--bad-bg);
+	color: var(--bad-fg);
+	text-align: center;
+	padding: 6px 12px;
+	font-size: 14px;
+}
+
+/* ---- hero: the outside temperature ---- */
+
+.hero {
+	background: var(--card);
+	border-radius: 18px;
+	padding: 16px 16px 8px;
+	text-align: center;
+}
+
+.hero-top {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	text-align: left;
+}
+
+.hero-top h1 { font-size: 20px; }
+
+.updated { color: var(--muted); font-size: 13px; }
+
+.hero-temp {
+	font-size: clamp(88px, 30vw, 168px);
+	font-weight: 300;
+	line-height: 1;
+	letter-spacing: -0.04em;
+	margin: 8px 0 4px;
+	white-space: nowrap;
+}
+
+.hero-temp .frac { font-size: 0.42em; letter-spacing: 0; }
+.hero-temp .unit { font-size: 0.32em; color: var(--muted); letter-spacing: 0; vertical-align: 0.95em; margin-left: 0.05em; }
+.hero-temp.cold { color: var(--cold); }
+
+.hero-trend { font-size: 18px; min-height: 1.4em; }
+.hero-stats { color: var(--muted); font-size: 15px; min-height: 1.4em; margin-bottom: 8px; }
+
+.rising { color: var(--rise); }
+.falling { color: var(--fall); }
+.steady { color: var(--muted); }
+
+/* ---- list of locations ---- */
+
+.list-head {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 4px 4px 8px;
+}
+
+.list-head h2 { font-size: 18px; }
+
+.range {
+	display: inline-flex;
+	background: var(--line);
+	border-radius: 9px;
+	padding: 2px;
+}
+
+.range button {
+	border: 0;
+	background: transparent;
+	border-radius: 7px;
+	padding: 4px 10px;
+	font-size: 14px;
+	cursor: pointer;
+}
+
+.range button[aria-pressed="true"] {
+	background: var(--card);
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+	font-weight: 600;
+}
+
+.locations {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	background: var(--card);
+	border-radius: 18px;
+	overflow: hidden;
+}
+
+.loc + .loc { border-top: 1px solid var(--line); }
+
+.row {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	grid-template-areas: "name temp" "chips temp";
+	align-items: center;
+	column-gap: 12px;
+	width: 100%;
+	border: 0;
+	background: transparent;
+	text-align: left;
+	padding: 12px 16px;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.row:active { background: var(--grid); }
+
+.name { grid-area: name; font-size: 17px; }
+.chips { grid-area: chips; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 3px; }
+.chips:empty { display: none; }
+
+.temp {
+	grid-area: temp;
+	font-size: 24px;
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+.temp.cold { color: var(--cold); }
+.temp .arrow { font-size: 18px; margin-left: 4px; display: inline-block; width: 1em; text-align: center; }
+
+.loc.stale .name, .loc.stale .temp { opacity: 0.55; }
+
+.chip {
+	font-size: 13px;
+	padding: 1px 8px;
+	border-radius: 999px;
+	background: var(--grid);
+	color: var(--muted);
+	white-space: nowrap;
+}
+
+.chip.ok   { background: var(--ok-bg);   color: var(--ok-fg); }
+.chip.fair { background: var(--fair-bg); color: var(--fair-fg); }
+.chip.warn { background: var(--warn-bg); color: var(--warn-fg); }
+.chip.bad  { background: var(--bad-bg);  color: var(--bad-fg); }
+
+.detail { padding: 0 16px 12px; }
+.detail-stats { color: var(--muted); font-size: 14px; margin-bottom: 4px; }
+.detail h3 { font-size: 13px; font-weight: 600; color: var(--muted); margin: 10px 0 0; text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* ---- charts ---- */
+
+.chart {
+	display: block;
+	width: 100%;
+	touch-action: pan-y;
+	user-select: none;
+	-webkit-user-select: none;
+	overflow: visible;
+}
+
+svg.chart:empty { display: none; } /* before the first data arrives */
+
+.chart .grid { stroke: var(--grid); stroke-width: 1; }
+.chart .zero { stroke: var(--cold); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0.7; }
+.chart .axis { fill: var(--muted); font-size: 11px; }
+.chart .empty { fill: var(--muted); font-size: 13px; }
+.chart .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart path.area { stroke: none; opacity: 0.12; }
+.chart .temperature { stroke: var(--c-temperature); fill: var(--c-temperature); }
+.chart .humidity { stroke: var(--c-humidity); fill: var(--c-humidity); }
+.chart .co2 { stroke: var(--c-co2); fill: var(--c-co2); }
+.chart .line.temperature, .chart .line.humidity, .chart .line.co2 { fill: none; }
+.chart circle.dot { stroke: none; }
+.chart .band-fair { fill: var(--band-fair); }
+.chart .band-warn { fill: var(--band-warn); }
+.chart .band-bad { fill: var(--band-bad); }
+.chart .cursor line { stroke: var(--muted); stroke-width: 1; }
+.chart .cursor circle { stroke: var(--card); stroke-width: 2; }
+.chart .cursor text {
+	fill: var(--text);
+	font-size: 12px;
+	font-weight: 600;
+	paint-order: stroke;
+	stroke: var(--card);
+	stroke-width: 4px;
+	stroke-linejoin: round;
+}
+
+/* ---- footer ---- */
+
+.footer {
+	text-align: center;
+	color: var(--muted);
+	font-size: 13px;
+	padding: 4px 12px 20px;
+}
+
+.footer a { color: inherit; }
+
+/* ---- wide screens and phones in landscape: hero beside the list ---- */
+
+@media (min-width: 720px) {
+	main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+	.hero { position: sticky; top: calc(12px + env(safe-area-inset-top)); }
+	.hero-temp { font-size: clamp(80px, 16vw, 168px); }
+}
+
+@media (min-width: 720px) and (max-height: 500px) {
+	.hero-temp { font-size: clamp(64px, 22vh, 120px); margin: 4px 0 2px; }
+	.hero { padding-top: 10px; }
+}
